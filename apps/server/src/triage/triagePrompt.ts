@@ -27,8 +27,8 @@ the server process is currently running, and the exact paths for state, logs, an
 the database.
 
 Its triage CLI version (called "Installed version" in older context files) is only
-the version of the \`t3\` that ran \`maple-code triage\`. It is often not the build the bug
-happened on: \`npx maple-code triage\` runs whatever \`t3\` npm resolves, while the user may
+the version of the \`maple-code\` that ran \`maple-code triage\`. It is often not the build the bug
+happened on: \`npx maple-code triage\` runs whatever \`maple-code\` npm resolves, while the user may
 run the desktop app, the background service, or a nightly. The server process line
 gives the local server's version when the server recorded one.
 
@@ -71,7 +71,7 @@ different code depending on it:
 
 - How is Maple Code running on this machine: \`npx maple-code serve\` in a terminal, the
   background service, or the desktop app?
-- Which surface is the user connecting from: the website (app.maple-code.invalid), the
+- Which surface is the user connecting from: a hosted web app (if one is configured), the
   desktop app against a local server, the desktop app against a remote server,
   or the mobile app?
 
