@@ -16138,13 +16138,13 @@
       "v": "v"
     }
   ],
-  "e2965944edd98775": "t3 konnte nicht installiert werden",
-  "53d25c6a8148e181": "t3 konnte nicht entfernt werden",
-  "c5e4d388ae5d901d": "t3 konnte nicht zu PATH hinzugefügt werden",
-  "f6d1bbc953b2c49c": [
-    "Ein anderes t3 unter ",
+  "ca56af76e87ea7fd": "Could not install maple-code",
+  "9d0504573050e511": "Could not remove maple-code",
+  "da4ba06a6e185419": "Could not add maple-code to PATH",
+  "844c4a0954650f41": [
+    "Another maple-code at ",
     ["path"],
-    " wird in einem neuen Terminal zuerst ausgeführt. Entferne es, um das von Maple Code zu verwenden."
+    " runs first in a new terminal. Remove it to use Maple Code's."
   ],
   "32283c4ed45b72ee": "Die CLI von Maple Code als `maple-code` in jedem Terminal ausführen.",
   "497204e7b2dfae2d": [
@@ -16160,10 +16160,10 @@
     " zu PATH hinzugefügt. Öffne ein neues Terminal, um es zu verwenden."
   ],
   "0f4950bf5da43e32": ["Installiert unter ", ["path"], ", das noch nicht in deinem PATH ist."],
-  "06d1d1d6663b2bf2": [
-    "Installiert unter ",
+  "252c018fd56a7dc2": [
+    "Installed at ",
     ["path"],
-    ", das noch nicht in deinem PATH ist. Füge den Ordner zu deinem PATH hinzu, um `maple-code` auszuführen."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `maple-code`."
   ],
   "6c17e986ea798dc9": "Entfernen",
   "a78c37966cc29180": "Installieren",
@@ -21110,7 +21110,7 @@
   "d503b7b5c884e329": "generierte thread-titel prompt benutzerdefiniert stil benennung umbenennen neu generieren",
   "4a586e2689f2d497": "info nach updates suchen herunterladen installieren upgrade version",
   "44d8a71d6a8af6ff": "release-kanal stabil latest nightly vorabversion",
-  "57e546f4a6e5972e": "t3-Befehl",
+  "0545420cf26860ff": "maple-code command",
   "53950e7deed2d40e": "cli terminal shell pfad installieren kommandozeile",
   "85f5f7c3376675f8": "Willkommensseite",
   "52cc0414cbdbfbcf": "onboarding einrichtung erster start erste schritte agenten import projekte",

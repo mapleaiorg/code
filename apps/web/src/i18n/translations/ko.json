@@ -15183,13 +15183,13 @@
     },
     ")"
   ],
-  "e2965944edd98775": "t3를 설치할 수 없습니다",
-  "53d25c6a8148e181": "t3를 제거할 수 없습니다",
-  "c5e4d388ae5d901d": "t3를 PATH에 추가할 수 없습니다",
-  "f6d1bbc953b2c49c": [
-    "새 터미널에서는 ",
+  "ca56af76e87ea7fd": "Could not install maple-code",
+  "9d0504573050e511": "Could not remove maple-code",
+  "da4ba06a6e185419": "Could not add maple-code to PATH",
+  "844c4a0954650f41": [
+    "Another maple-code at ",
     ["path"],
-    "의 다른 t3가 먼저 실행됩니다. Maple Code의 t3를 사용하려면 해당 항목을 제거하세요."
+    " runs first in a new terminal. Remove it to use Maple Code's."
   ],
   "32283c4ed45b72ee": "어느 터미널에서나 Maple Code의 CLI를 `maple-code`로 실행합니다.",
   "497204e7b2dfae2d": [["path"], "에 설치되었습니다. 사용하려면 새 터미널을 여세요."],
@@ -15200,9 +15200,10 @@
     "에서 PATH에 추가되었습니다. 사용하려면 새 터미널을 여세요."
   ],
   "0f4950bf5da43e32": [["path"], "에 설치되었지만 아직 PATH에 없습니다."],
-  "06d1d1d6663b2bf2": [
+  "252c018fd56a7dc2": [
+    "Installed at ",
     ["path"],
-    "에 설치되었지만 아직 PATH에 없습니다. `maple-code`를 실행하려면 해당 폴더를 PATH에 추가하세요."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `maple-code`."
   ],
   "6c17e986ea798dc9": "제거",
   "a78c37966cc29180": "설치",
@@ -20017,7 +20018,7 @@
   "d503b7b5c884e329": "생성된 스레드 제목 프롬프트 사용자 지정 스타일 이름 지정 이름 바꾸기 다시 생성",
   "4a586e2689f2d497": "정보 업데이트 확인 다운로드 설치 업그레이드 릴리스",
   "44d8a71d6a8af6ff": "릴리스 채널 안정 latest nightly 사전 릴리스",
-  "57e546f4a6e5972e": "t3 명령",
+  "0545420cf26860ff": "maple-code command",
   "53950e7deed2d40e": "CLI 터미널 셸 경로 설치 명령줄",
   "85f5f7c3376675f8": "시작 페이지",
   "52cc0414cbdbfbcf": "온보딩 설정 첫 실행 시작하기 에이전트 프로젝트 가져오기",

@@ -4471,7 +4471,7 @@ describe("AcpAdapterV2", () => {
         title: "Web search: t3 code",
         patterns: ["t3 code"],
         results: [
-          { url: "https://github.com/mapleaiorg/code" },
+          { url: "https://example.com/maple-code" },
           { url: "https://github.com/mapleaiorg/code" },
         ],
       });

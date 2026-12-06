@@ -16108,13 +16108,13 @@
       "v": "v"
     }
   ],
-  "e2965944edd98775": "Não foi possível instalar o t3",
-  "53d25c6a8148e181": "Não foi possível remover o t3",
-  "c5e4d388ae5d901d": "Não foi possível adicionar o t3 ao PATH",
-  "f6d1bbc953b2c49c": [
-    "Outro t3 em ",
+  "ca56af76e87ea7fd": "Could not install maple-code",
+  "9d0504573050e511": "Could not remove maple-code",
+  "da4ba06a6e185419": "Could not add maple-code to PATH",
+  "844c4a0954650f41": [
+    "Another maple-code at ",
     ["path"],
-    " roda primeiro em um novo terminal. Remova-o para usar o do Maple Code."
+    " runs first in a new terminal. Remove it to use Maple Code's."
   ],
   "32283c4ed45b72ee": "Execute o CLI do Maple Code como `maple-code` em qualquer terminal.",
   "497204e7b2dfae2d": ["Instalado em ", ["path"], ". Abra um novo terminal para usá-lo."],
@@ -16126,10 +16126,10 @@
     ". Abra um novo terminal para usá-lo."
   ],
   "0f4950bf5da43e32": ["Instalado em ", ["path"], ", que ainda não está no seu PATH."],
-  "06d1d1d6663b2bf2": [
-    "Instalado em ",
+  "252c018fd56a7dc2": [
+    "Installed at ",
     ["path"],
-    ", que ainda não está no seu PATH. Adicione a pasta dele ao PATH para executar `maple-code`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `maple-code`."
   ],
   "6c17e986ea798dc9": "Remover",
   "a78c37966cc29180": "Instalar",
@@ -21066,7 +21066,7 @@
   "d503b7b5c884e329": "títulos gerados de threads prompt estilo personalizado nomenclatura renomear gerar novamente",
   "4a586e2689f2d497": "sobre verificar atualizações baixar instalar atualizar versão",
   "44d8a71d6a8af6ff": "canal de versões estável latest nightly pré-lançamento",
-  "57e546f4a6e5972e": "Comando t3",
+  "0545420cf26860ff": "maple-code command",
   "53950e7deed2d40e": "cli terminal shell path instalar linha de comando",
   "85f5f7c3376675f8": "Página de boas-vindas",
   "52cc0414cbdbfbcf": "integração configuração primeira execução primeiros passos agentes importar projetos",

@@ -891,7 +891,9 @@ function isT3ManagedWorktree(
   const normalized = normalizeForWorktreeMatch(candidatePath, caseFold);
   return (
     normalized.startsWith(normalizeForWorktreeMatch(worktreesDir, caseFold)) ||
-    normalized.includes("/.maple-code/worktrees/")
+    normalized.includes("/.maple-code/worktrees/") ||
+    // Sandboxes an upstream T3 Code install made are never projects either.
+    normalized.includes("/.t3/worktrees/")
   );
 }
 

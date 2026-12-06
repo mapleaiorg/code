@@ -62,14 +62,14 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
       ? "irm https://raw.githubusercontent.com/mapleaiorg/code/main/scripts/install.ps1 | iex"
       : "curl -fsSL https://raw.githubusercontent.com/mapleaiorg/code/main/scripts/install.sh | sh";
     return yield* new CliInstallError({
-      reason: `Only the standalone t3 can install itself. Use \`${script}\`, or Settings in the desktop app.`,
+      reason: `Only the standalone maple-code can install itself. Use \`${script}\`, or Settings in the desktop app.`,
     });
   }
   const { executable, versionsDir, runtimeDir } = runtime.value;
   // cmd.exe expands `%` and reads the shim in the OEM code page, so such a path would not run.
   if (windows && /[%\u0080-\uffff]/.test(executable)) {
     return yield* new CliInstallError({
-      reason: `A t3.cmd cannot run ${executable}, because the path has % or non-ASCII characters. Keep using npx t3.`,
+      reason: `A maple-code.cmd cannot run ${executable}, because the path has % or non-ASCII characters. Keep using npx maple-code.`,
     });
   }
   // Absolute, so the PATH hint never adds a folder that changes with the working directory.
@@ -113,7 +113,7 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
     )
   ) {
     return yield* new CliInstallError({
-      reason: `Another t3 is already at ${link}. Remove it, then run this again.`,
+      reason: `Another maple-code is already at ${link}. Remove it, then run this again.`,
     });
   }
 
@@ -204,19 +204,19 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
 const reportInstalled = Effect.fn("cli.install.report")(function* (
   installed: Effect.Success<ReturnType<typeof installCli>>,
 ) {
-  yield* Console.log(`Installed t3 ${packageJson.version} at ${installed.link}.`);
+  yield* Console.log(`Installed maple-code ${packageJson.version} at ${installed.link}.`);
   if (installed.shadowedBy !== undefined) {
     const platform = yield* HostProcess.Platform;
     // Command Prompt and PowerShell share no quoted form, so Windows keeps the bare path.
     const launcher =
       platform === "win32" ? installed.link : hostShellWord(platform, installed.link);
     return yield* Console.log(
-      `Another t3 at ${installed.shadowedBy} runs first, so run ${launcher} to use this one.`,
+      `Another maple-code at ${installed.shadowedBy} runs first, so run ${launcher} to use this one.`,
     );
   }
   if (installed.onPath) return yield* Console.log("Run `maple-code` to get started.");
   if (installed.pathCommand === undefined) {
-    return yield* Console.log(`Add ${installed.binDir} to your PATH, then run \`t3\`.`);
+    return yield* Console.log(`Add ${installed.binDir} to your PATH, then run \`maple-code\`.`);
   }
   if ((yield* HostProcess.Platform) === "win32") {
     yield* Console.log(
@@ -367,7 +367,7 @@ export const offerCliInstall = Effect.fn("cli.install.offer")(function* <E, R, E
   const answer = yield* input.confirm.pipe(Effect.timeoutOption(PROMPT_TIMEOUT));
   if (Option.isNone(answer)) {
     yield* saveDecline;
-    yield* Console.log(`\nNo answer, so t3 was not installed. ${installHint}\n`);
+    yield* Console.log(`\nNo answer, so maple-code was not installed. ${installHint}\n`);
     return true;
   }
   if (answer.value === undefined) return false;
@@ -379,7 +379,7 @@ export const offerCliInstall = Effect.fn("cli.install.offer")(function* <E, R, E
   yield* installCli().pipe(
     Effect.flatMap(reportInstalled),
     Effect.catch((error) =>
-      Effect.andThen(saveDecline, Console.error(`Could not install t3: ${error.message}`)),
+      Effect.andThen(saveDecline, Console.error(`Could not install maple-code: ${error.message}`)),
     ),
   );
   yield* Console.log("");

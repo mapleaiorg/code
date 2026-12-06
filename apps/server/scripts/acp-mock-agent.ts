@@ -1362,8 +1362,8 @@ const program = Effect.gen(function* () {
                 type: "search",
                 query: "t3 code",
                 sources: [
-                  { type: "url", url: "https://github.com/mapleaiorg/code" },
-                  { type: "url", url: "https://github.com/mapleaiorg/code" },
+                  { type: "url", url: "https://example.com/maple-code" },
+                  { type: "url", url: "https://example.com/maple-code" },
                   { type: "url", url: "https://github.com/mapleaiorg/code" },
                 ],
               },

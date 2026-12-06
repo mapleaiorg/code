@@ -15253,13 +15253,13 @@
     },
     ")"
   ],
-  "e2965944edd98775": "t3 をインストールできませんでした",
-  "53d25c6a8148e181": "t3 を削除できませんでした",
-  "c5e4d388ae5d901d": "t3 を PATH に追加できませんでした",
-  "f6d1bbc953b2c49c": [
-    "新しいターミナルでは ",
+  "ca56af76e87ea7fd": "Could not install maple-code",
+  "9d0504573050e511": "Could not remove maple-code",
+  "da4ba06a6e185419": "Could not add maple-code to PATH",
+  "844c4a0954650f41": [
+    "Another maple-code at ",
     ["path"],
-    " にある別の t3 が先に実行されます。Maple Code の t3 を使うには、それを削除してください。"
+    " runs first in a new terminal. Remove it to use Maple Code's."
   ],
   "32283c4ed45b72ee": "Maple Code の CLI を、どのターミナルからでも `maple-code` として実行できるようにします。",
   "497204e7b2dfae2d": [
@@ -15273,9 +15273,10 @@
     " で PATH に追加しました。使うには新しいターミナルを開いてください。"
   ],
   "0f4950bf5da43e32": [["path"], " にインストールしましたが、まだ PATH に含まれていません。"],
-  "06d1d1d6663b2bf2": [
+  "252c018fd56a7dc2": [
+    "Installed at ",
     ["path"],
-    " にインストールしましたが、まだ PATH に含まれていません。`maple-code` を実行するには、そのフォルダーを PATH に追加してください。"
+    ", which is not on your PATH yet. Add its folder to your PATH to run `maple-code`."
   ],
   "6c17e986ea798dc9": "削除",
   "a78c37966cc29180": "インストール",
@@ -20140,7 +20141,7 @@
   "d503b7b5c884e329": "生成 スレッドタイトル プロンプト カスタム スタイル 命名 名前の変更 再生成 titles",
   "4a586e2689f2d497": "情報 更新を確認 アップデート ダウンロード インストール アップグレード リリース update",
   "44d8a71d6a8af6ff": "リリース チャンネル stable latest nightly プレリリース channel",
-  "57e546f4a6e5972e": "t3 コマンド",
+  "0545420cf26860ff": "maple-code command",
   "53950e7deed2d40e": "CLI ターミナル シェル パス インストール コマンドライン cli",
   "85f5f7c3376675f8": "ようこそページ",
   "52cc0414cbdbfbcf": "オンボーディング セットアップ 初回起動 はじめに エージェント インポート プロジェクト onboarding",

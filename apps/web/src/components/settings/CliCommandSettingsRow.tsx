@@ -15,9 +15,9 @@ import { SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
 const FAILURE_TITLES = {
-  install: msg("Could not install t3"),
-  uninstall: msg("Could not remove t3"),
-  addToPath: msg("Could not add t3 to PATH"),
+  install: msg("Could not install maple-code"),
+  uninstall: msg("Could not remove maple-code"),
+  addToPath: msg("Could not add maple-code to PATH"),
 } as const;
 
 /** The desktop `maple-code` command's state, and its actions with a toast on failure. */
@@ -62,7 +62,7 @@ export function CliCommandSettingsRow() {
   const installed = state.installedPath !== null;
   const description = state.shadowedBy
     ? resolve(
-        msg`Another t3 at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Maple Code's.`,
+        msg`Another maple-code at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Maple Code's.`,
       )
     : !installed
       ? resolve(msg("Run Maple Code's CLI as `maple-code` from any terminal."))
@@ -79,7 +79,7 @@ export function CliCommandSettingsRow() {
                 msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet.`,
               )
             : resolve(
-                msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`t3\`.`,
+                msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`maple-code\`.`,
               );
 
   return (

@@ -16153,13 +16153,13 @@
       "v": "v"
     }
   ],
-  "e2965944edd98775": "Impossible d’installer t3",
-  "53d25c6a8148e181": "Impossible de supprimer t3",
-  "c5e4d388ae5d901d": "Impossible d’ajouter t3 au PATH",
-  "f6d1bbc953b2c49c": [
-    "Un autre t3 situé à ",
+  "ca56af76e87ea7fd": "Could not install maple-code",
+  "9d0504573050e511": "Could not remove maple-code",
+  "da4ba06a6e185419": "Could not add maple-code to PATH",
+  "844c4a0954650f41": [
+    "Another maple-code at ",
     ["path"],
-    " passe en premier dans un nouveau terminal. Supprimez-le pour utiliser celui de Maple Code."
+    " runs first in a new terminal. Remove it to use Maple Code's."
   ],
   "32283c4ed45b72ee": "Exécutez la CLI de Maple Code sous le nom `maple-code` depuis n’importe quel terminal.",
   "497204e7b2dfae2d": ["Installé dans ", ["path"], ". Ouvrez un nouveau terminal pour l’utiliser."],
@@ -16171,10 +16171,10 @@
     ". Ouvrez un nouveau terminal pour l’utiliser."
   ],
   "0f4950bf5da43e32": ["Installé dans ", ["path"], ", qui n’est pas encore dans votre PATH."],
-  "06d1d1d6663b2bf2": [
-    "Installé dans ",
+  "252c018fd56a7dc2": [
+    "Installed at ",
     ["path"],
-    ", qui n’est pas encore dans votre PATH. Ajoutez son dossier à votre PATH pour exécuter `maple-code`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `maple-code`."
   ],
   "6c17e986ea798dc9": "Supprimer",
   "a78c37966cc29180": "Installer",
@@ -21162,7 +21162,7 @@
   "d503b7b5c884e329": "titres de fils générés prompt style personnalisé nommage renommer régénérer",
   "4a586e2689f2d497": "à propos rechercher des mises à jour télécharger installer mettre à niveau version",
   "44d8a71d6a8af6ff": "canal de publication stable latest nightly préversion",
-  "57e546f4a6e5972e": "Commande t3",
+  "0545420cf26860ff": "maple-code command",
   "53950e7deed2d40e": "cli terminal shell chemin installer ligne de commande",
   "85f5f7c3376675f8": "Page d’accueil",
   "52cc0414cbdbfbcf": "prise en main configuration premier lancement démarrer agents importer projets",
