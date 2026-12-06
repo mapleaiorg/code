@@ -1,18 +1,20 @@
+> **Historical upstream document.** This is the trademark policy of the upstream T3 Code project, kept unchanged for reference. It describes T3 Tools, Inc.'s marks, not Maple Code's. Maple Code is an independent, unofficial fork and does not use the marks listed here as its branding. Links below are relative to the upstream repository root.
+
 # Trademark and Branding Policy
 
-The [MIT License](./LICENSE) in this repository applies **only to the source code**. It does not grant any rights to T3 Tools, Inc.'s trademarks, service marks, trade names, trade dress, or branding.
+The [MIT License](../../LICENSE) in this repository applies **only to the source code**. It does not grant any rights to T3 Tools, Inc.'s trademarks, service marks, trade names, trade dress, or branding.
 
 ## Protected marks and brand assets
 
 T3 Tools, Inc. owns the following marks and brand assets, whether registered or unregistered:
 
 - The names **T3 Code**, **T3 Connect**, and **T3 Tools**
-- The **T3** wordmark, logos, application icons (including the brand assets in [`assets/`](./assets/) and `T3Wordmark`), and visual trade dress
+- The **T3** wordmark, logos, application icons (including the brand assets in [`assets/`](../../assets/) and `T3Wordmark`), and visual trade dress
 - Official domains (`t3.codes`, `app.t3.codes`) and official package or app store listings
 
 ## Forks and derivative projects
 
-You are welcome to fork, modify, self-host, and redistribute the MIT-licensed source code under the terms of the [MIT License](./LICENSE). However, if you publish or distribute a fork, custom build, website, package, app store listing, or derivative project:
+You are welcome to fork, modify, self-host, and redistribute the MIT-licensed source code under the terms of the [MIT License](../../LICENSE). However, if you publish or distribute a fork, custom build, website, package, app store listing, or derivative project:
 
 - **Use your own branding.** Remove and replace the T3 Code name, wordmark, logos, application icons, and other T3 branding with your own.
 - **Make it unmistakably clear that your project is unofficial.** You may not use the T3 Code name, wordmark, logo, or other branding in your own projects without being explicitly and prominently clear that your project is unofficial and is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.

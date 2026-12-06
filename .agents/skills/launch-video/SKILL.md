@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: Make a short launch video (1920x1080 MP4 plus an outro PNG) that demos a T3 Code feature, built from the real app with added motion, for an X/Twitter announcement or release thread. Use when asked for a launch video, demo video, feature teaser or announcement clip, a mobile app release video (iOS/Android), or to add a video to a release tweet.
+description: Make a short launch video (1920x1080 MP4 plus an outro PNG) that demos a Maple Code feature, built from the real app with added motion, for an X/Twitter announcement or release thread. Use when asked for a launch video, demo video, feature teaser or announcement clip, a mobile app release video (iOS/Android), or to add a video to a release tweet.
 ---
 
 # Launch videos
@@ -189,7 +189,7 @@ Steps:
 - **Retakes leave debris.** Each failed attempt adds threads and links. Archive them from the
   sidebar's long-press menu; archived threads drop out of an issue's Linked threads. Subagent
   children of a looping attempt can't be archived from the UI; in the staging home only
-  (never `~/.t3`), set `deleted_at` on their `orchestration_v2_projection_threads` rows.
+  (never `~/.maple-code`), set `deleted_at` on their `orchestration_v2_projection_threads` rows.
 - **Keep `edit` steps idempotent.** A replayed turn finds its `edit` already applied and the
   turn fails; use `write` with the whole file.
 - **Side chats on the fake CLI** show "Could not fork the source conversation natively".
@@ -277,7 +277,7 @@ seeks every animation (in the story and inside each beat) to each frame's time.
   throws if two overlap; two captions crossfading read as garbled text.
 - **Pacing**: `Kit.timeline([[realSeconds, animFrom, animTo], ...])` maps video time to
   animation time; `animFrom == animTo` holds a frame. It also sets the video length.
-- **Outro** `.outro`: logo, a two-line headline, "Available now in **T3 Code** `<version>`",
+- **Outro** `.outro`: logo, a two-line headline, "Available now in **Maple Code** `<version>`",
   `t3.codes`. Change the headline and version, keep the rest. Hold it about 3 s.
 
 Two animations on one property of one element fight (the later one wins for its whole
