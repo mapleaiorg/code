@@ -171,30 +171,39 @@ Run on macOS 27.2 (Apple Silicon), Node 26.14.
 | Desktop, mobile, ssh, client-runtime tests         | Pass                                                    |
 | Server tests                                       | Pass, apart from the environment failures below         |
 
-Server test failures that are not rebrand regressions: macOS `/private/var` realpath cases (triage,
-SpawnWorker, WorkflowRuntime, UsageService, ClaudeSkills, one invocation case); GitVcsDriver
-checkpoint bulk staging (also fails on the unmodified upstream commit with Apple Git); a
-GitVcsDriverCore timing case; a ClaudeAgentSdkQueryRunner process-group timeout; ServerBrowser
-(Playwright headless shell not installed); one UsageService Codex reconciliation case, not yet
-classified.
+Full server suite: 6,044 passed, 14 failed, 32 skipped (6,090 tests in 527 files). The failures are
+in 11 files, and none is a rebrand regression:
+
+- Six files depend on macOS's `/var` → `/private/var` symlink in the default temporary directory (invocation,
+  triage, SpawnWorker, ClaudeSkills, UsageService, WorkflowRuntime). With `TMPDIR` set to a
+  directory under `/private/tmp`, all 72 tests in those files pass.
+- GitVcsDriver checkpoint bulk staging cases also fail on the unmodified upstream commit with Apple
+  Git on this machine.
+- ServerBrowser and ServerBrowserPage need the Playwright headless shell, which is not
+  installed here.
+- Two are timing-sensitive: a GitVcsDriverCore background-lane ordering case and a
+  ClaudeAgentSdkQueryRunner detached-process timeout.
 
 Rebrand regressions the tests caught, all fixed: the service launcher looked for a `maple-code`
 runtime executable instead of the archive's `t3`; the Windows task name collided with T3 Code's;
-the systemd cgroup check and npm global-install detection used the old names; the Codex
-`clientInfo` name changed recorded replay fixtures (re-recorded names only). The welcome screen's
+the systemd cgroup check and npm global-install detection used the old names; the Codex,
+Muse and Kiro replay fixtures recorded the old client name and runtime instructions (names
+updated only); the embedded triage playbook drifted from `.github/triage/PLAYBOOK.md`. The welcome screen's
 telemetry notice was corrected and the web Mobile app row, which linked to upstream store listings,
 was removed. Additional exceptions: the runtime executable `t3`, and the Tailscale service name
 `svc:t3` in managed-limit tests.
 
-Desktop build: `release/Maple-Code-0.1.14-arm64.dmg` (233,845,909 bytes, SHA-256 prefix
-`2d86a5a4`), `Maple Code.app`, bundle id `org.mapleai.code`, schemes `maple-code` and
-`maple-code-dev`, no `app-update.yml`. It is ad-hoc signed only (no Team ID) and `spctl` rejects it.
-That DMG was built before the last CLI fixes; rebuild it with `pnpm run dist:desktop:dmg:arm64`.
+Desktop build: `release/Maple-Code-0.1.14-arm64.dmg` (233,844,211 bytes, SHA-256
+`b9848d7634d853a5e00065c7c95ed6bbe35949080f7d00cc0b6d2a5fb1bf98db`), built from the final
+commit. It contains `Maple Code.app` with bundle id `org.mapleai.code`, URL schemes `maple-code`
+and `maple-code-dev`, and no `app-update.yml`. It is ad-hoc signed only (no Team ID), and `spctl`
+rejects it. The DMG is a local build artifact and is not committed.
 Screenshots in `.github/readme/` were captured from the built server and the desktop app.
 
 ## Limitations
 
-- **Not published.** Nothing was pushed, released or published. There is no npm package, app store
+- **Not released.** The branch was merged into `main` on `mapleaiorg/code`, but nothing was released
+  or published. There is no npm package, app store
   listing, update feed or website for Maple Code.
 - **Unsigned build.** The macOS DMG is not code-signed or notarized. Gatekeeper warns on first
   open.
