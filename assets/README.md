@@ -1,65 +1,63 @@
 # Brand icons
 
+## Source logo
+
+`brand/mapleai-symbol-original.svg` is an unmodified copy of the official MapleAI "M" symbol
+(`MapleAI-M-logo.svg`, red `#ed1c24`). `brand/mapleai-symbol.svg` is the same symbol with a tight
+view box, and `brand/maple-code-wordmark-{light,dark}.svg` pair it with the "Maple Code" name.
+The report in `docs/MAPLE-CODE-REBRANDING-REPORT.md` records the source path and SHA-256.
+
+## Application icons
+
 The three Icon Composer projects are the source of truth for full application icons:
 
-- `dev/app-icon.icon`
-- `nightly/app-icon.icon`
-- `prod/app-icon.icon`
+- `prod/app-icon.icon`: red symbol on white
+- `dev/app-icon.icon`: red symbol on slate (`#1E293B`)
+- `nightly/app-icon.icon`: red symbol on indigo (`#1E1B4B`)
 
-Each project uses `text.svg` for the T3 mark and `background.svg` when the background is a vector layer. Additional layers use semantic names that describe their role and placement.
+Each project has one layer, `Assets/mark.svg`, which holds the symbol polygons. The background is
+the project's solid fill in `icon.json`.
 
-Run `vp run icons:export` from the repository root to regenerate the tracked iOS, Linux, Windows, and web assets. The development web exports are also copied to `apps/web/public` for the browser favicon, web app manifest icons, and splash screen. Run `vp run icons:check` to verify that the generated assets and public copies match their sources without changing files.
+Run these from the repository root after changing a project:
 
-Exporting requires Icon Composer 2 or newer on macOS. The script selects the newest compatible exporter from Xcode or a standalone Icon Composer installation and pins design generation 26. Set `ICON_COMPOSER_TOOL` to the full path of `Icon Composer.app/Contents/Executables/ictool` to override automatic discovery.
+1. `vp run icons:export` regenerates the tracked iOS, Linux, Windows, and web assets. The
+   development web exports are also copied to `apps/web/public` for the browser favicon, web app
+   manifest icons, and splash screen.
+2. `vp run icons:export:macos` renders the classic macOS icons (see below).
+3. `vp run icons:export:android` renders the Android launcher artwork (see below).
+
+`vp run icons:check` verifies that the generated assets and public copies match their sources
+without changing files.
+
+Exporting requires Icon Composer 2 or newer on macOS. The script selects the newest compatible
+exporter from Xcode or a standalone Icon Composer installation and pins design generation 26. Set
+`ICON_COMPOSER_TOOL` to the full path of `Icon Composer.app/Contents/Executables/ictool` to override
+automatic discovery.
 
 ## macOS exports
 
-Icon Composer's command-line exporter does not expose the `macOS pre-Tahoe` preset. A plain command-line `macOS` export is full bleed and is not suitable for the desktop app, so the export script intentionally leaves the tracked macOS PNGs unchanged and prints a reminder after every run.
+Icon Composer's command-line exporter does not expose the `macOS pre-Tahoe` preset, and a plain
+command-line `macOS` export is full bleed. `vp run icons:export:macos`
+(`scripts/export-macos-icons.ts`) builds each classic macOS icon from that variant's iOS export
+instead: an 824×824 body with a 185-pixel corner radius, inset 100 pixels on every side of a
+1024×1024 canvas, with a soft drop shadow. It writes:
 
-After changing an Icon Composer project, open it in Icon Composer and export the macOS PNG with exactly these settings:
+- `dev/dev-macos-1024.png`
+- `nightly/nightly-macos-1024.png`
+- `prod/maple-code-macos-1024.png`
 
-- Platform: `macOS pre-Tahoe`
-- Appearance: `Default`
-- Size: `1024pt`
-- Scale: `1×`
-
-Save the three exports to:
-
-- `dev/app-icon.icon` -> `dev/blueprint-macos-1024.png`
-- `nightly/app-icon.icon` -> `nightly/nightly-macos-1024.png`
-- `prod/app-icon.icon` -> `prod/black-macos-1024.png`
-
-The result must be a 1024×1024 PNG with the classic macOS safe area: the opaque icon body is 824×824, inset 100 pixels on every side, with only the native Icon Composer shadow extending into the surrounding transparent canvas.
-
-To have Codex perform the native exports, paste this prompt into a task opened at the repository root:
-
-```text
-Use [@Computer](plugin://computer-use@openai-bundled) and the Icon Composer app to export the three macOS app icons in this repository.
-
-For each project below, use Platform: macOS pre-Tahoe, Appearance: Default, Size: 1024pt, and Scale: 1×, then save the PNG to the exact destination:
-
-- assets/dev/app-icon.icon -> assets/dev/blueprint-macos-1024.png
-- assets/nightly/app-icon.icon -> assets/nightly/nightly-macos-1024.png
-- assets/prod/app-icon.icon -> assets/prod/black-macos-1024.png
-
-Do not resize, composite, or otherwise post-process the exported PNGs.
-
-Verify every result is 1024×1024 and has the classic macOS safe area: an 824×824 opaque body inset 100px on every side, with only Icon Composer's native shadow extending beyond it.
-```
-
-Do not edit the generated PNG or ICO files directly.
+A native Icon Composer `macOS pre-Tahoe` export (Default appearance, 1024pt, 1×) to the same paths
+is an acceptable replacement if you prefer Apple's own shadow. Do not edit the generated PNG or ICO
+files by hand.
 
 ## Android launcher artwork
 
 Android masks the central 72dp of a 108dp adaptive canvas, so the Icon Composer exports cannot be
-used directly: their rounded-square silhouette gets framed again and the wordmark is cropped. The
-Android artwork is instead rendered from the same Icon Composer SVG sources by
-`vp run icons:export:android`:
+used directly. `vp run icons:export:android` renders the artwork from the polygons in
+`prod/app-icon.icon/Assets/mark.svg`:
 
-- `apps/mobile/assets/android-icon-foreground.png` and `android-icon-mark.png`: the shared
-  transparent wordmark, sized to stay inside the safe zone for both the adaptive foreground and
-  Android's monochrome themed icon
-- `apps/mobile/assets/android-icon-background-dev.png` and `-nightly.png`: full-bleed variant
-  artwork (blueprint grid and annotations; night sky and clouds). Production uses a solid color.
-
-Rerun the export after changing a layer SVG.
+- `apps/mobile/assets/android-icon-foreground.png`: the red symbol, sized for the safe zone
+- `apps/mobile/assets/android-icon-mark.png` and `android-notification-icon.png`: white symbol for
+  Android's monochrome themed icon and notifications
+- `apps/mobile/assets/android-icon-background-dev.png` and `-nightly.png`: solid variant
+  backgrounds. Production uses a solid color from `apps/mobile/app.config.ts`.
