@@ -333,7 +333,7 @@ function Panel({
 }
 
 it("updates the draft base branch instead of checking out a previous worktree when forceNewWorktree is set", async () => {
-  const worktreePath = "/work/repo/.t3/worktrees/prev";
+  const worktreePath = "/work/repo/.maple-code/worktrees/prev";
   const draftId = DraftId.make("multi-model-draft");
   using fixture = setup({
     workspaceRoot: "/work/repo",

@@ -20,7 +20,7 @@ const FAILURE_TITLES = {
   addToPath: msg("Could not add t3 to PATH"),
 } as const;
 
-/** The desktop `t3` command's state, and its actions with a toast on failure. */
+/** The desktop `maple-code` command's state, and its actions with a toast on failure. */
 export function useDesktopCliCommand() {
   const bridge = getDesktopCliCommandBridge();
   const query = useEnvironmentQuery(bridge ? desktopCliCommandStateAtom : null);
@@ -62,10 +62,10 @@ export function CliCommandSettingsRow() {
   const installed = state.installedPath !== null;
   const description = state.shadowedBy
     ? resolve(
-        msg`Another t3 at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use T3 Code's.`,
+        msg`Another t3 at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Maple Code's.`,
       )
     : !installed
-      ? resolve(msg("Run T3 Code's CLI as `t3` from any terminal."))
+      ? resolve(msg("Run Maple Code's CLI as `maple-code` from any terminal."))
       : state.onPath
         ? resolve(
             msg`Installed at ${{ path: state.installedPath }}. Open a new terminal to use it.`,
@@ -100,8 +100,8 @@ export function CliCommandSettingsRow() {
             onClick={() => run(installed ? "uninstall" : "install")}
           >
             {installed
-              ? resolve(msg({ context: "verb, uninstalls the t3 command" })`Remove`)
-              : resolve(msg({ context: "verb, installs the t3 command" })`Install`)}
+              ? resolve(msg({ context: "verb, uninstalls the maple-code command" })`Remove`)
+              : resolve(msg({ context: "verb, installs the maple-code command" })`Install`)}
           </Button>
         </div>
       }

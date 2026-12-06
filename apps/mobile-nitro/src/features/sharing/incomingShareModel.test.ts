@@ -10,14 +10,14 @@ describe("incomingShareModel", () => {
     const text = sharedTextFromPayloads([
       {
         shareType: "url",
-        value: "https://t3.codes",
+        value: "https://github.com/mapleaiorg/code",
         mimeType: "text/uri-list",
         originalName: "",
         sizeBytes: -1,
       },
       {
         shareType: "text",
-        value: "  https://t3.codes  ",
+        value: "  https://github.com/mapleaiorg/code  ",
         mimeType: "text/plain",
         originalName: "",
         sizeBytes: -1,
@@ -86,9 +86,11 @@ describe("incomingShareModel", () => {
   });
 
   it("merges shared text into an existing draft cleanly", () => {
-    expect(mergeSharedText("", "https://t3.codes")).toBe("https://t3.codes");
-    expect(mergeSharedText("Fix this bug:", "https://t3.codes")).toBe(
-      "Fix this bug:\n\nhttps://t3.codes",
+    expect(mergeSharedText("", "https://github.com/mapleaiorg/code")).toBe(
+      "https://github.com/mapleaiorg/code",
+    );
+    expect(mergeSharedText("Fix this bug:", "https://github.com/mapleaiorg/code")).toBe(
+      "Fix this bug:\n\nhttps://github.com/mapleaiorg/code",
     );
     expect(mergeSharedText("Existing", "   ")).toBe("Existing");
   });

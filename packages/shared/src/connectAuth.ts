@@ -7,7 +7,18 @@ const CONNECT_LOOPBACK_CALLBACK_PATH = "/callback";
 
 const CONNECT_AUTHORIZE_PATH = "/connect";
 
-export const DEFAULT_HOSTED_APP_URL = "https://app.t3.codes";
+// MapleAI hosts no web app yet. This placeholder never resolves (RFC 6761), so no link or pairing
+// credential reaches a third-party host; deployments set T3CODE_HOSTED_APP_URL / VITE_HOSTED_APP_URL.
+export const DEFAULT_HOSTED_APP_URL = "https://app.maple-code.invalid";
+
+/** False for the placeholder: hosted pairing links and similar hosted-app features stay off. */
+export function isHostedAppUrlConfigured(value: string): boolean {
+  try {
+    return !new URL(value).hostname.endsWith(".invalid");
+  } catch {
+    return false;
+  }
+}
 
 export const CONNECT_OAUTH_SCOPES = ["openid", "profile", "email", "offline_access"] as const;
 

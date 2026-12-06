@@ -57,10 +57,10 @@ class MainActivity : NitroActivity() {
       if (
         url.startsWith("t3nitro://") ||
         url.startsWith("t3nitro-dev://") ||
-        url.startsWith("t3code://") ||
-        url.startsWith("t3code-dev://") ||
-        url.startsWith("t3code-preview://") ||
-        url.startsWith("https://app.t3.codes")
+        url.startsWith("maple-code://") ||
+        url.startsWith("maple-code-dev://") ||
+        url.startsWith("maple-code-preview://") ||
+        url.startsWith("https://app.maple-code.invalid")
       ) {
         HybridT3Platform.handleOpenURL(url)
       }

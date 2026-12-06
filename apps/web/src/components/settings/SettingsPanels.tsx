@@ -4,7 +4,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { NotificationSettings } from "./NotificationSettings";
 import { SidebarNavigationSettings } from "./SidebarNavigationSettings";
 import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
-import { PRIVACY_POLICY_URL } from "../../legalLinks";
+import { PRIVACY_POLICY_URL, UPSTREAM_SOURCE_URL } from "../../legalLinks";
 import { CheckIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -41,7 +41,6 @@ import * as Schema from "effect/Schema";
 import { APP_VERSION, HOSTED_APP_CHANNEL, HOSTED_APP_CHANNEL_LABEL } from "../../branding";
 import { AboutVersionTitle } from "./AboutVersionTitle";
 import { CliCommandSettingsRow } from "./CliCommandSettingsRow";
-import { MobileAppSettingsRow } from "./MobileAppSettingsRow";
 import {
   canCheckForUpdate,
   getDesktopUpdateActionError,
@@ -2530,7 +2529,6 @@ export function AboutSettingsPanel() {
             />
           </>
         )}
-        <MobileAppSettingsRow />
         {primaryEnvironmentId === null ? null : (
           <SettingsRow
             {...setting("welcome-page")}
@@ -2549,7 +2547,7 @@ export function AboutSettingsPanel() {
           {...setting("privacy-policy")}
           description={
             telemetryOff === undefined
-              ? gt`How we handle your data, including the pseudonymous product usage data T3 Code collects.`
+              ? gt`How Maple Code handles your data. Product usage data stays off unless your server is set up to send it.`
               : gt`How we handle your data. ${{ telemetryOff }}`
           }
           control={
@@ -2564,7 +2562,7 @@ export function AboutSettingsPanel() {
         />
         <SettingsRow
           {...setting("open-source-licenses")}
-          description={gt`Notices for dependencies, assets, and optional tools used by T3 Code.`}
+          description={gt`Notices for dependencies, assets, and optional tools used by Maple Code.`}
           control={
             <Button
               render={<Link to="/settings/open-source-licenses" />}
@@ -2572,6 +2570,19 @@ export function AboutSettingsPanel() {
               variant="outline"
             >
               <T>View licenses</T>
+            </Button>
+          }
+        />
+        <SettingsRow
+          {...setting("upstream-attribution")}
+          description={gt`An independent, unofficial fork of the open-source T3 Code project, not affiliated with or endorsed by T3 Tools, Inc. The original code is MIT licensed.`}
+          control={
+            <Button
+              render={<a href={UPSTREAM_SOURCE_URL} target="_blank" rel="noreferrer noopener" />}
+              size="sm"
+              variant="outline"
+            >
+              <T>View source</T>
             </Button>
           }
         />
